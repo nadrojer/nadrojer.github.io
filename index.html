@@ -13,7 +13,7 @@
 
   /* timelines */
   .timeline{ list-style:none; display:flex; margin:14px 0 26px; padding:4px 0 8px; overflow-x:auto; }
-  .timeline li{ flex:1 0 84px; }
+  .timeline li{ flex:1 0 auto; width:min-content; min-width:58px; }
   .timeline button{ font:inherit; font-size:14px; line-height:1.2; color:inherit; background:none; border:0; margin:0;
                     padding:0 8px 0 0; width:100%; height:100%; text-align:left; cursor:pointer;
                     display:flex; flex-direction:column; align-items:flex-start; }
@@ -48,6 +48,13 @@
     <ul class="timeline" id="acting" aria-label="Things I acted in"></ul></li>
 </ul>
 
+<p>Some places to find me:</p>
+<ul>
+  <li><a href="https://www.instagram.com/jordypizza">Instagram</a></li>
+  <li><a href="https://www.tiktok.com/@jordypizza">TikTok</a></li>
+  <li><a href="https://www.youtube.com/jordanmendoza">YouTube</a></li>
+</ul>
+
 <img id="peek" alt="" width="120" height="90">
 
 <script>
@@ -60,7 +67,8 @@
       ['', 'Big Mouth', 'big-mouth'],
       ['', 'Dave', 'dave'],
       ['', 'Neon', 'neon'],
-      ['2025', 'Chad Powers', 'chad-powers'],
+      ['2025', 'Overcompensating', 'overcompensating'],
+      ['', 'Chad Powers', 'chad-powers'],
     ],
     acting: [
       ['2021', 'Ziwe', 'ziwe'],
@@ -68,6 +76,8 @@
       ['', 'Kaleidoscope', 'kaleidoscope'],
       ['', 'No Hard Feelings', 'no-hard-feelings'],
       ['', 'Neon', 'neon'],
+      ['', 'The Treasure of Foggy Mountain', 'foggy-mountain'],
+      ['2024', 'Fantasmas', 'fantasmas'],
       ['2025', 'Chad Powers', 'chad-powers'],
     ],
   };
