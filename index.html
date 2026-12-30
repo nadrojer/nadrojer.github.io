@@ -5,32 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jordan Mendoza</title>
 <meta name="description" content="Jordan Mendoza made a TV show called The Terrors of Jordan Mendoza. He also writes, directs and acts.">
-<style>
-  body{ font-family:"Times New Roman", Times, serif; font-size:16px; line-height:1.4; color:#000; background:#fff;
-        max-width:664px; margin:0 auto; padding:52px 20px 80px; }
-  h1{ font-size:24px; margin:20px 0; }
-  ul{ padding-left:40px; }
-
-  /* timelines */
-  .timeline{ list-style:none; display:flex; margin:14px 0 26px; padding:4px 0 8px; overflow-x:auto; }
-  .timeline li{ flex:1 0 auto; width:min-content; min-width:58px; }
-  .timeline button{ font:inherit; font-size:14px; line-height:1.2; color:inherit; background:none; border:0; margin:0;
-                    padding:0 8px 0 0; width:100%; height:100%; text-align:left; cursor:pointer;
-                    display:flex; flex-direction:column; align-items:flex-start; }
-  .year{ height:20px; font-size:13px; color:#666; }
-  .dot{ align-self:stretch; height:9px; margin:0 -8px 8px 0;
-        background:radial-gradient(circle at 4.5px 4.5px, #000 4px, transparent 4.5px), linear-gradient(#000,#000) 0 4px / 100% 1px no-repeat; }
-  .timeline li:last-child .dot{ background:radial-gradient(circle at 4.5px 4.5px, #000 4px, transparent 4.5px); }
-  .timeline button:hover .name, .timeline button:focus-visible .name, .timeline button.on .name{ text-decoration:underline; }
-  .timeline button:focus-visible{ outline:1px dotted #000; }
-
-  #peek{ position:fixed; width:120px; height:90px; border:1px solid #000; background:#fff; image-rendering:pixelated;
-         pointer-events:none; visibility:hidden; }
-  #peek.show{ visibility:visible; }
-</style>
+<style id="theme">:root{--font:"Times New Roman", Times, serif;--size:16px;--width:664px;--text:#000000;--bg:#ffffff;--link:#0000ee}</style>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-
+<body class="page">
+<!-- content:start -->
 <h1>Jordan Mendoza</h1>
 
 <p>Some present things about me:</p>
@@ -43,9 +22,31 @@
 <p>Some past things about me:</p>
 <ul>
   <li>Before that, I wrote on TV shows.
-    <ul class="timeline" id="writing" aria-label="TV shows I wrote on"></ul></li>
+    
+    <ul class="timeline">
+      <li><button type="button" data-img="assets/shows/ziwe.png"><span class="year">2021</span><span class="dot"></span><span class="name">Ziwe</span></button></li>
+      <li><button type="button" data-img="assets/shows/beavis-and-butt-head.png"><span class="year">2022</span><span class="dot"></span><span class="name">Beavis and Butt-head</span></button></li>
+      <li><button type="button" data-img="assets/shows/human-resources.png"><span class="year">2023</span><span class="dot"></span><span class="name">Human Resources</span></button></li>
+      <li><button type="button" data-img="assets/shows/big-mouth.png"><span class="year"></span><span class="dot"></span><span class="name">Big Mouth</span></button></li>
+      <li><button type="button" data-img="assets/shows/dave.png"><span class="year"></span><span class="dot"></span><span class="name">Dave</span></button></li>
+      <li><button type="button" data-img="assets/shows/neon.png"><span class="year"></span><span class="dot"></span><span class="name">Neon</span></button></li>
+      <li><button type="button" data-img="assets/shows/overcompensating.png"><span class="year">2025</span><span class="dot"></span><span class="name">Overcompensating</span></button></li>
+      <li><button type="button" data-img="assets/shows/chad-powers.png"><span class="year"></span><span class="dot"></span><span class="name">Chad Powers</span></button></li>
+    </ul>
+  </li>
   <li>I am an actor.
-    <ul class="timeline" id="acting" aria-label="Things I acted in"></ul></li>
+    
+    <ul class="timeline">
+      <li><button type="button" data-img="assets/shows/ziwe.png"><span class="year">2021</span><span class="dot"></span><span class="name">Ziwe</span></button></li>
+      <li><button type="button" data-img="assets/shows/problemista.png"><span class="year">2023</span><span class="dot"></span><span class="name">Problemista</span></button></li>
+      <li><button type="button" data-img="assets/shows/kaleidoscope.png"><span class="year"></span><span class="dot"></span><span class="name">Kaleidoscope</span></button></li>
+      <li><button type="button" data-img="assets/shows/no-hard-feelings.png"><span class="year"></span><span class="dot"></span><span class="name">No Hard Feelings</span></button></li>
+      <li><button type="button" data-img="assets/shows/neon.png"><span class="year"></span><span class="dot"></span><span class="name">Neon</span></button></li>
+      <li><button type="button" data-img="assets/shows/foggy-mountain.png"><span class="year"></span><span class="dot"></span><span class="name">The Treasure of Foggy Mountain</span></button></li>
+      <li><button type="button" data-img="assets/shows/fantasmas.png"><span class="year">2024</span><span class="dot"></span><span class="name">Fantasmas</span></button></li>
+      <li><button type="button" data-img="assets/shows/chad-powers.png"><span class="year">2025</span><span class="dot"></span><span class="name">Chad Powers</span></button></li>
+    </ul>
+  </li>
 </ul>
 
 <p>Some places to find me:</p>
@@ -54,80 +55,7 @@
   <li><a href="https://www.tiktok.com/@jordypizza">TikTok</a></li>
   <li><a href="https://www.youtube.com/jordanmendoza">YouTube</a></li>
 </ul>
-
-<img id="peek" alt="" width="120" height="90">
-
-<script>
-  // EDIT ME: [year label, title, picture in assets/shows/]. Leave the year blank to continue the one before it.
-  const timelines = {
-    writing: [
-      ['2021', 'Ziwe', 'ziwe'],
-      ['2022', 'Beavis and Butt-head', 'beavis-and-butt-head'],
-      ['2023', 'Human Resources', 'human-resources'],
-      ['', 'Big Mouth', 'big-mouth'],
-      ['', 'Dave', 'dave'],
-      ['', 'Neon', 'neon'],
-      ['2025', 'Overcompensating', 'overcompensating'],
-      ['', 'Chad Powers', 'chad-powers'],
-    ],
-    acting: [
-      ['2021', 'Ziwe', 'ziwe'],
-      ['2023', 'Problemista', 'problemista'],
-      ['', 'Kaleidoscope', 'kaleidoscope'],
-      ['', 'No Hard Feelings', 'no-hard-feelings'],
-      ['', 'Neon', 'neon'],
-      ['', 'The Treasure of Foggy Mountain', 'foggy-mountain'],
-      ['2024', 'Fantasmas', 'fantasmas'],
-      ['2025', 'Chad Powers', 'chad-powers'],
-    ],
-  };
-
-  const peek = document.getElementById('peek');
-  let current = null;
-
-  function show(btn){
-    hide();
-    current = btn;
-    btn.classList.add('on');
-    peek.src = btn.dataset.img;
-    const r = btn.getBoundingClientRect();
-    const left = Math.min(Math.max(8, r.left), document.documentElement.clientWidth - 130);
-    const above = r.top - 96;
-    peek.style.left = left + 'px';
-    peek.style.top = (above > 4 ? above : r.bottom + 6) + 'px';
-    peek.classList.add('show');
-  }
-  function hide(){
-    if(current) current.classList.remove('on');
-    current = null;
-    peek.classList.remove('show');
-  }
-
-  for(const [id, items] of Object.entries(timelines)){
-    const list = document.getElementById(id);
-    for(const [year, title, img] of items){
-      const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.img = `assets/shows/${img}.png`;
-      for(const [cls, text] of [['year', year], ['dot', ''], ['name', title]]){
-        const s = document.createElement('span');
-        s.className = cls;
-        s.textContent = text;
-        btn.append(s);
-      }
-      new Image().src = btn.dataset.img;
-      btn.addEventListener('mouseenter', () => show(btn));
-      btn.addEventListener('mouseleave', hide);
-      btn.addEventListener('focus', () => show(btn));
-      btn.addEventListener('blur', hide);
-      btn.addEventListener('click', () => show(btn));
-      li.append(btn);
-      list.append(li);
-    }
-    list.addEventListener('scroll', hide);
-  }
-  addEventListener('scroll', hide, { passive:true });
-</script>
+<!-- content:end -->
+<script src="site.js"></script>
 </body>
 </html>

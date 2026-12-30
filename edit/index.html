@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Edit site</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="edit.css">
+</head>
+<body>
+<header id="bar">
+  <a id="view" href="../" target="_blank" rel="noopener">Site ↗</a>
+  <span id="state" role="status"></span>
+  <span class="grow"></span>
+  <button id="undo" title="Undo" aria-label="Undo">↶</button>
+  <button id="redo" title="Redo" aria-label="Redo">↷</button>
+  <button id="phone" aria-pressed="false">Phone view</button>
+  <button id="settings">Settings</button>
+  <button id="history">History</button>
+  <button id="publish" class="primary">Publish</button>
+</header>
+<main id="stage"><div id="canvas" class="page"></div></main>
+<div id="format" class="pop" hidden>
+  <button data-cmd="bold" aria-label="Bold"><b>B</b></button>
+  <button data-cmd="italic" aria-label="Italic"><i>I</i></button>
+  <button data-cmd="link">Link</button>
+</div>
+<div id="pop" class="pop" hidden></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="edit.js"></script>
+</body>
+</html>
