@@ -3,690 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jordan chat</title>
-<meta name="description" content="jordan chat">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128128;</text></svg>">
+<title>Jordan Mendoza</title>
+<meta name="description" content="Jordan Mendoza made a TV show called The Terrors of Jordan Mendoza. He also writes, directs and acts.">
 <style>
+  body{ font-family:"Times New Roman", Times, serif; font-size:16px; line-height:1.4; color:#000; background:#fff;
+        max-width:664px; margin:0 auto; padding:52px 20px 80px; }
+  h1{ font-size:24px; margin:20px 0; }
+  ul{ padding-left:40px; }
 
-  /* ============================================================
-     EDIT ME — palette / timing knobs
-     ============================================================ */
-  :root{
-    --bg:        #0b0b0c;
-    --panel:     #131314;
-    --line:      #232325;
-    --ink:       #e7e7e6;
-    --ink-dim:   #8a8a8d;
-    --green:     #4caf6d;
-    --red:       #d9453f;
-    --red-glow:  rgba(217,69,63,.35);
-  }
+  /* timelines */
+  .timeline{ list-style:none; display:flex; margin:14px 0 26px; padding:4px 0 8px; overflow-x:auto; }
+  .timeline li{ flex:1 0 84px; }
+  .timeline button{ font:inherit; font-size:14px; line-height:1.2; color:inherit; background:none; border:0; margin:0;
+                    padding:0 8px 0 0; width:100%; height:100%; text-align:left; cursor:pointer;
+                    display:flex; flex-direction:column; align-items:flex-start; }
+  .year{ height:20px; font-size:13px; color:#666; }
+  .dot{ align-self:stretch; height:9px; margin:0 -8px 8px 0;
+        background:radial-gradient(circle at 4.5px 4.5px, #000 4px, transparent 4.5px), linear-gradient(#000,#000) 0 4px / 100% 1px no-repeat; }
+  .timeline li:last-child .dot{ background:radial-gradient(circle at 4.5px 4.5px, #000 4px, transparent 4.5px); }
+  .timeline button:hover .name, .timeline button:focus-visible .name, .timeline button.on .name{ text-decoration:underline; }
+  .timeline button:focus-visible{ outline:1px dotted #000; }
 
-  *{ box-sizing:border-box; margin:0; padding:0; }
-
-  html, body{ height:100%; }
-
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-
-  .page{
-    display:flex;
-    flex-direction:column;
-    height:100dvh;
-    width:100%;
-  }
-
-  /* ---------- header ---------- */
-
-  .topbar{
-    display:flex;
-    align-items:center;
-    gap:1.2rem;
-    padding:.75rem 1.1rem;
-    border-bottom:1px solid var(--line);
-    background:var(--panel);
-    flex-wrap:wrap;
-  }
-
-  .brand{
-    font-weight:700;
-    font-size:1.05rem;
-    letter-spacing:-.01em;
-    white-space:nowrap;
-  }
-  .brand span{ color:var(--red); }
-
-  .navstrip{
-    display:flex;
-    gap:1rem;
-    font-size:.68rem;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--ink-dim);
-    flex:1;
-    min-width:0;
-    overflow:hidden;
-    white-space:nowrap;
-  }
-  .navstrip span.hot{ color:var(--red); }
-
-  .meta{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    gap:.15rem;
-    font-size:.72rem;
-    color:var(--ink-dim);
-    margin-left:auto;
-  }
-
-  #status{ display:flex; align-items:center; gap:.4rem; }
-  #status .dot{
-    width:6px; height:6px; border-radius:50%;
-    background:var(--ink-dim);
-    transition:background .3s ease;
-  }
-  #status.connected .dot{ background:var(--green); box-shadow:0 0 6px var(--green); }
-  #status.disconnected .dot{ background:var(--red); box-shadow:0 0 6px var(--red); }
-
-  /* ---------- layout grid ---------- */
-
-  .layout{
-    flex:1;
-    min-height:0;
-    display:grid;
-    grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) 200px;
-    grid-template-areas: "video chat ad";
-    gap:1px;
-    background:var(--line);
-    overflow:hidden;
-  }
-
-  @media (max-width: 900px){
-    .layout{
-      grid-template-columns:1fr;
-      grid-template-areas:
-        "video"
-        "chat"
-        "ad";
-      overflow-y:auto;
-      height:auto;
-    }
-    .page{ height:auto; min-height:100dvh; }
-    .navstrip{ display:none; }
-  }
-
-  /* ---------- video panel ---------- */
-
-  .videoPanel{
-    grid-area:video;
-    background:var(--bg);
-    display:flex;
-    flex-direction:column;
-    min-height:0;
-  }
-
-  .ticker{
-    background:var(--panel);
-    border-bottom:1px solid var(--line);
-    overflow:hidden;
-    white-space:nowrap;
-    padding:.4rem 0;
-  }
-  .ticker-track{
-    display:inline-block;
-    font-size:.7rem;
-    letter-spacing:.04em;
-    color:var(--ink-dim);
-    animation:marquee 22s linear infinite;
-    padding-left:100%;
-  }
-  @keyframes marquee{ to{ transform:translateX(-100%); } }
-
-  .video-frame{
-    position:relative;
-    flex:1;
-    min-height:220px;
-    overflow:hidden;
-    background:#000;
-  }
-  .video-frame img{
-    position:absolute; inset:0;
-    width:100%; height:100%;
-    object-fit:cover;
-    display:block;
-  }
-  .video-figure{
-    position:absolute; inset:0;
-    background-image:var(--ad-img);
-    background-size:100% 100%;
-    background-position:center;
-    clip-path:inset(21% 60% 30% 7%);
-    transition:transform .4s ease, filter .4s ease;
-    will-change:transform;
-  }
-  .video-figure.twitch{
-    transform:translate(var(--dx,0), var(--dy,0));
-    filter:brightness(1.12);
-  }
-
-  .badge-live{
-    position:absolute; top:.6rem; left:.6rem;
-    background:rgba(0,0,0,.55);
-    border:1px solid var(--red-glow);
-    color:var(--red);
-    font-size:.65rem;
-    font-weight:700;
-    letter-spacing:.08em;
-    padding:.25rem .55rem;
-    border-radius:3px;
-    animation:pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.55;} }
-
-  .badge-watch{
-    position:absolute; top:.6rem; right:.6rem;
-    background:rgba(0,0,0,.55);
-    color:var(--ink-dim);
-    font-size:.65rem;
-    padding:.25rem .55rem;
-    border-radius:3px;
-  }
-
-  .caption{
-    position:absolute; left:0; right:0; bottom:0;
-    text-align:center;
-    padding:1.1rem .8rem;
-    background:linear-gradient(0deg, rgba(0,0,0,.85), transparent);
-    opacity:0;
-    transform:translateY(6px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .caption.show{ opacity:1; transform:translateY(0); }
-  .caption .title{
-    font-weight:800;
-    font-size:1.2rem;
-    letter-spacing:.06em;
-    color:var(--ink);
-    text-shadow:0 0 14px var(--red-glow);
-  }
-  .caption .date{
-    display:block;
-    margin-top:.2rem;
-    font-size:.7rem;
-    letter-spacing:.18em;
-    color:var(--red);
-  }
-
-  .report{
-    position:absolute; bottom:.5rem; right:.7rem;
-    font-size:.6rem;
-    color:var(--ink-dim);
-    opacity:.5;
-    letter-spacing:.04em;
-    text-transform:uppercase;
-  }
-
-  /* ---------- chat panel ---------- */
-
-  .chatPanel{
-    grid-area:chat;
-    background:var(--bg);
-    display:flex;
-    flex-direction:column;
-    min-height:0;
-  }
-
-  .chat{
-    flex:1;
-    min-height:280px;
-    overflow-y:auto;
-    padding:1rem 1.1rem;
-    display:flex;
-    flex-direction:column;
-    gap:.55rem;
-    scroll-behavior:smooth;
-  }
-  .chat::-webkit-scrollbar{ width:8px; }
-  .chat::-webkit-scrollbar-thumb{ background:var(--line); border-radius:4px; }
-
-  .msg{
-    font-size:.94rem;
-    line-height:1.45;
-    max-width:100%;
-    animation:pop .25s ease;
-  }
-  @keyframes pop{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:translateY(0);} }
-
-  .msg .who{ font-weight:700; margin-right:.4rem; }
-
-  .msg.sys{
-    text-align:center;
-    color:var(--ink-dim);
-    font-size:.78rem;
-    letter-spacing:.02em;
-    padding:.2rem 0;
-  }
-  .msg.stranger .who{ color:#7fb3ff; }
-  .msg.you{ text-align:right; }
-  .msg.you .who{ color:var(--ink-dim); }
-
-  .typing{
-    font-size:.82rem;
-    color:var(--ink-dim);
-    font-style:italic;
-  }
-  .typing .dots span{
-    display:inline-block;
-    animation:blink 1.2s infinite;
-  }
-  .typing .dots span:nth-child(2){ animation-delay:.2s; }
-  .typing .dots span:nth-child(3){ animation-delay:.4s; }
-  @keyframes blink{ 0%,100%{opacity:.2;} 50%{opacity:1;} }
-
-  .composer{
-    display:flex;
-    gap:.5rem;
-    padding:.75rem;
-    border-top:1px solid var(--line);
-    background:var(--panel);
-  }
-  .composer input{
-    flex:1;
-    background:var(--bg);
-    border:1px solid var(--line);
-    color:var(--ink);
-    border-radius:5px;
-    padding:.6rem .7rem;
-    font-size:.92rem;
-    outline:none;
-    min-width:0;
-  }
-  .composer input:focus{ border-color:#3a3a3d; }
-  .composer button{
-    background:var(--ink);
-    color:#0b0b0c;
-    border:none;
-    border-radius:5px;
-    padding:0 1.1rem;
-    font-weight:700;
-    font-size:.85rem;
-    cursor:pointer;
-  }
-  .composer button:active{ transform:translateY(1px); }
-
-  /* ---------- spam ad rail ---------- */
-
-  .adRail{
-    grid-area:ad;
-    background:var(--panel);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    padding:.6rem;
-    gap:.6rem;
-    overflow:hidden;
-  }
-
-  @media (max-width:900px){
-    .adRail{ flex-direction:row; justify-content:center; padding:.6rem 1rem; }
-  }
-
-  .spam-ad{
-    font-family:"Comic Sans MS", "Chalkboard SE", cursive;
-    width:100%;
-    max-width:180px;
-    border-radius:8px;
-    padding:.9rem .6rem;
-    text-align:center;
-    line-height:1.3;
-    border:2px dashed rgba(255,255,255,.25);
-    animation:jitter 5s ease-in-out infinite;
-  }
-  @keyframes jitter{
-    0%,100%{ transform:rotate(0deg); }
-    50%{ transform:rotate(-.6deg); }
-  }
-
-  .ad-a{ background:linear-gradient(135deg,#ffb300,#ff3d3d); color:#1a0900; }
-  .ad-b{ background:linear-gradient(135deg,#4b1e8f,#0b0b0c); color:#e0d4ff; border-color:#8a5cff; }
-  .ad-c{ background:linear-gradient(135deg,#0f5132,#0b0b0c); color:#baffd6; border-color:#2ecc71; }
-
-  .spam-ad .big{
-    display:block;
-    font-size:1.35rem;
-    font-weight:900;
-    animation:blink .9s steps(1) infinite;
-  }
-  .spam-ad .strike{ text-decoration:line-through; opacity:.6; }
-  .spam-ad .cheap{ font-weight:900; }
-  .spam-ad .ad-cta{
-    margin-top:.5rem;
-    background:rgba(0,0,0,.35);
-    border-radius:5px;
-    padding:.3rem .4rem;
-    font-size:.72rem;
-    font-weight:900;
-    letter-spacing:.02em;
-  }
-  .countdown{
-    margin-top:.4rem;
-    font-weight:900;
-    font-size:.85rem;
-    letter-spacing:.03em;
-  }
-
+  #peek{ position:fixed; width:120px; height:90px; border:1px solid #000; background:#fff; image-rendering:pixelated;
+         pointer-events:none; visibility:hidden; }
+  #peek.show{ visibility:visible; }
 </style>
 </head>
 <body>
 
-<div class="page">
-  <header class="topbar">
-    <div class="brand">jordan<span>chat</span></div>
-    <nav class="navstrip">
-      <span>LIVE FEED</span><span>STRANGERS</span><span class="hot">THE TERRORS</span><span>EARN FREE SOULS</span><span>LOGIN</span>
-    </nav>
-    <div class="meta">
-      <div id="status" class="disconnected"><span class="dot"></span><span id="statusText">connecting…</span></div>
-      <div id="online">— online</div>
-    </div>
-  </header>
+<h1>Jordan Mendoza</h1>
 
-  <div class="layout">
+<p>Some present things about me:</p>
+<ul>
+  <li>Present Day: I just released a TV show called "The Terrors of Jordan Mendoza"</li>
+  <li>It's on <a href="https://www.adultswim.com/videos/the-terrors-of-jordan-mendoza">Adult Swim</a> / <a href="https://www.hulu.com/series/the-terrors-of-jordan-mendoza-75cac269-a051-4e06-a066-cf6ca409061a">Hulu</a> / Disney+</li>
+  <li>I directed it.</li>
+</ul>
 
-    <section class="videoPanel">
-      <div class="ticker">
-        <div class="ticker-track">— you are watching a live feed — do not look away — THE TERRORS arrives 9.13.26 — you are watching a live feed — do not look away — THE TERRORS arrives 9.13.26 —</div>
-      </div>
-      <div class="video-frame">
-        <img src="assets/terrors-ad.jpg" alt="">
-        <div class="video-figure"></div>
-        <div class="badge-live">● LIVE</div>
-        <div class="badge-watch" id="watchCount">— watching</div>
-        <div class="caption" id="videoCaption">
-          <span class="title">THE TERRORS</span>
-          <span class="date">SEPTEMBER 13 · 2026</span>
-        </div>
-        <div class="report">report abuse</div>
-      </div>
-    </section>
+<p>Some past things about me:</p>
+<ul>
+  <li>Before that, I wrote on TV shows.
+    <ul class="timeline" id="writing" aria-label="TV shows I wrote on"></ul></li>
+  <li>I am an actor.
+    <ul class="timeline" id="acting" aria-label="Things I acted in"></ul></li>
+</ul>
 
-    <section class="chatPanel">
-      <div class="chat" id="chat"></div>
-      <!-- EDIT ME — canned reply pool lives in the script below -->
-      <form class="composer" id="composer" autocomplete="off">
-        <input id="input" type="text" placeholder="Say something to the stranger…" maxlength="140">
-        <button type="submit">Send</button>
-      </form>
-    </section>
-
-    <!-- EDIT ME — cheesy banner ads rotate from the `ads` array below -->
-    <aside class="adRail" id="adRail"></aside>
-
-  </div>
-</div>
+<img id="peek" alt="" width="120" height="90">
 
 <script>
-  const AD_IMG_URL = 'assets/terrors-ad.jpg';
-  document.documentElement.style.setProperty('--ad-img', `url(${AD_IMG_URL})`);
-
-  const chatEl = document.getElementById('chat');
-  const statusEl = document.getElementById('status');
-  const statusTextEl = document.getElementById('statusText');
-  const onlineEl = document.getElementById('online');
-  const watchEl = document.getElementById('watchCount');
-  const captionEl = document.getElementById('videoCaption');
-  const figureEl = document.querySelector('.video-figure');
-
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  const rand = (a, b) => Math.floor(a + Math.random() * (b - a));
-
-  function scrollDown(){ chatEl.scrollTop = chatEl.scrollHeight; }
-
-  function renderMessage(who, text){
-    const div = document.createElement('div');
-    div.className = `msg ${who}`;
-    const label = who === 'you' ? 'You' : who === 'stranger' ? 'Stranger' : '';
-    div.innerHTML = label
-      ? `<span class="who">${label}:</span>${escapeHtml(text)}`
-      : escapeHtml(text);
-    chatEl.appendChild(div);
-    scrollDown();
-  }
-
-  function escapeHtml(s){
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
-  }
-
-  let typingEl = null;
-  function showTyping(){
-    typingEl = document.createElement('div');
-    typingEl.className = 'typing';
-    typingEl.innerHTML = `<span class="who">Stranger</span> is typing<span class="dots"><span>.</span><span>.</span><span>.</span></span>`;
-    chatEl.appendChild(typingEl);
-    scrollDown();
-  }
-  function hideTyping(){
-    if(typingEl){ typingEl.remove(); typingEl = null; }
-  }
-
-  function setStatus(state){
-    statusEl.className = state;
-    statusTextEl.textContent =
-      state === 'connected' ? 'connected' :
-      state === 'connecting' ? 'connecting…' : 'disconnected';
-  }
-
-  // fake online / watching counters, drift slowly
-  let online = rand(1400, 2600);
-  function tickOnline(){
-    online += rand(-9, 12);
-    if(online < 300) online = 300;
-    onlineEl.textContent = online.toLocaleString() + ' online';
-  }
-  let watching = rand(400, 900);
-  function tickWatching(){
-    watching += rand(-6, 9);
-    if(watching < 80) watching = 80;
-    watchEl.textContent = watching.toLocaleString() + ' watching';
-  }
-  tickOnline(); tickWatching();
-  setInterval(tickOnline, rand(2500, 4500));
-  setInterval(tickWatching, rand(2200, 4200));
-
-  // the masked figure twitches at random, subtle, unscripted intervals
-  function randomFigureTwitch(){
-    if(figureEl){
-      figureEl.style.setProperty('--dx', (Math.random()*4-2).toFixed(1)+'px');
-      figureEl.style.setProperty('--dy', (Math.random()*4-3).toFixed(1)+'px');
-      figureEl.classList.add('twitch');
-      setTimeout(()=> figureEl.classList.remove('twitch'), 650);
-    }
-    setTimeout(randomFigureTwitch, rand(5000, 13000));
-  }
-  randomFigureTwitch();
-
-  // the video's lower-third caption flashes every so often
-  function flashCaption(duration = 3200){
-    captionEl.classList.add('show');
-    return wait(duration).then(() => captionEl.classList.remove('show'));
-  }
-  (async function ambientCaptionLoop(){
-    while(true){
-      await wait(rand(18000, 30000));
-      await flashCaption();
-    }
-  })();
-
-  /* ============================================================
-     EDIT ME — the scripted conversations. Each step plays in
-     order. 'ad' flashes the video's caption and pauses briefly —
-     the video itself is always on screen, this just calls it out.
-     Add/remove/rewrite scripts freely; the player just walks the array.
-     ============================================================ */
-  const scripts = [
-    [
-      { who:'stranger', text:'hey' },
-      { who:'you', text:'hey' },
-      { who:'stranger', text:'asl?' },
-      { who:'you', text:'lol classic' },
-      { who:'stranger', text:'fr fr' },
-      { who:'ad' },
-      { who:'stranger', text:'wait what is that' },
-      { who:'stranger', text:'did that image just move' },
-      { who:'you', text:'??' },
-      { who:'stranger', text:'the terrors? whats that' },
-      { who:'stranger', text:'im kinda freaked rn ngl' },
+  // EDIT ME: [year label, title, picture in assets/shows/]. Leave the year blank to continue the one before it.
+  const timelines = {
+    writing: [
+      ['2021', 'Ziwe', 'ziwe'],
+      ['2022', 'Beavis and Butt-head', 'beavis-and-butt-head'],
+      ['2023', 'Human Resources', 'human-resources'],
+      ['', 'Big Mouth', 'big-mouth'],
+      ['', 'Dave', 'dave'],
+      ['', 'Neon', 'neon'],
+      ['2025', 'Chad Powers', 'chad-powers'],
     ],
-    [
-      { who:'stranger', text:'yo' },
-      { who:'you', text:'sup' },
-      { who:'stranger', text:'this app is weird' },
-      { who:'stranger', text:'why is there a guy in the corner' },
-      { who:'you', text:'what guy' },
-      { who:'ad' },
-      { who:'stranger', text:'THAT GUY' },
-      { who:'stranger', text:'ok i saw him move i swear' },
-      { who:'stranger', text:'sep 13 2026… what is that a movie?' },
-      { who:'you', text:'idk man' },
+    acting: [
+      ['2021', 'Ziwe', 'ziwe'],
+      ['2023', 'Problemista', 'problemista'],
+      ['', 'Kaleidoscope', 'kaleidoscope'],
+      ['', 'No Hard Feelings', 'no-hard-feelings'],
+      ['', 'Neon', 'neon'],
+      ['2025', 'Chad Powers', 'chad-powers'],
     ],
-    [
-      { who:'stranger', text:'hii' },
-      { who:'you', text:'hi' },
-      { who:'stranger', text:'where u from' },
-      { who:'you', text:'not telling a stranger that lol' },
-      { who:'stranger', text:'fair' },
-      { who:'stranger', text:'this chat feels off tonight' },
-      { who:'you', text:'how so' },
-      { who:'stranger', text:'nvm forget it' },
-    ],
-    [
-      { who:'stranger', text:'ok this is my 4th stranger tonight' },
-      { who:'you', text:'rough night' },
-      { who:'stranger', text:'yeah everyone keeps disconnecting' },
-      { who:'ad' },
-      { who:'stranger', text:'oh not this again' },
-      { who:'stranger', text:'this keeps popping up' },
-      { who:'stranger', text:'who even is jordan' },
-      { who:'you', text:'no clue' },
-      { who:'stranger', text:'the terrors is coming lol ok' },
-    ],
-  ];
+  };
 
-  let lastIndex = -1;
-  function pickScript(){
-    let i;
-    do { i = rand(0, scripts.length); } while(i === lastIndex && scripts.length > 1);
-    lastIndex = i;
-    return scripts[i];
+  const peek = document.getElementById('peek');
+  let current = null;
+
+  function show(btn){
+    hide();
+    current = btn;
+    btn.classList.add('on');
+    peek.src = btn.dataset.img;
+    const r = btn.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left), document.documentElement.clientWidth - 130);
+    const above = r.top - 96;
+    peek.style.left = left + 'px';
+    peek.style.top = (above > 4 ? above : r.bottom + 6) + 'px';
+    peek.classList.add('show');
+  }
+  function hide(){
+    if(current) current.classList.remove('on');
+    current = null;
+    peek.classList.remove('show');
   }
 
-  async function playScript(script){
-    for(const step of script){
-      if(step.who === 'ad'){
-        await wait(400);
-        await flashCaption(2600);
-        continue;
+  for(const [id, items] of Object.entries(timelines)){
+    const list = document.getElementById(id);
+    for(const [year, title, img] of items){
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.img = `assets/shows/${img}.png`;
+      for(const [cls, text] of [['year', year], ['dot', ''], ['name', title]]){
+        const s = document.createElement('span');
+        s.className = cls;
+        s.textContent = text;
+        btn.append(s);
       }
-      if(step.who === 'stranger'){
-        showTyping();
-        await wait(rand(700, 1900));
-        hideTyping();
-      }
-      renderMessage(step.who, step.text);
-      await wait(step.who === 'you' ? rand(400, 900) : rand(600, 1500));
+      new Image().src = btn.dataset.img;
+      btn.addEventListener('mouseenter', () => show(btn));
+      btn.addEventListener('mouseleave', hide);
+      btn.addEventListener('focus', () => show(btn));
+      btn.addEventListener('blur', hide);
+      btn.addEventListener('click', () => show(btn));
+      li.append(btn);
+      list.append(li);
     }
+    list.addEventListener('scroll', hide);
   }
-
-  async function mainLoop(){
-    while(true){
-      setStatus('connecting');
-      await wait(1000);
-      setStatus('connected');
-      renderMessage('sys', 'You have connected to a random stranger.');
-      await playScript(pickScript());
-      renderMessage('sys', 'Stranger has disconnected.');
-      setStatus('disconnected');
-      await wait(2400);
-      renderMessage('sys', 'Looking for someone you can chat with…');
-      await wait(1800);
-    }
-  }
-
-  // EDIT ME — canned replies used when *you* type something
-  const cannedReplies = [
-    "haha what",
-    "wait fr?",
-    "youre kinda funny",
-    "same tbh",
-    "i gotta go actually",
-    "did you see that thing earlier",
-    "whats the terrors",
-    "lol ok",
-    "brb",
-  ];
-
-  document.getElementById('composer').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const input = document.getElementById('input');
-    const text = input.value.trim();
-    if(!text) return;
-    input.value = '';
-    renderMessage('you', text);
-    showTyping();
-    await wait(rand(900, 1800));
-    hideTyping();
-    renderMessage('stranger', cannedReplies[rand(0, cannedReplies.length)]);
-  });
-
-  mainLoop();
-
-  /* ============================================================
-     EDIT ME — cheesy spam banner ads. Rotates through this array.
-     ============================================================ */
-  const TERRORS_DATE = new Date('2026-09-13T00:00:00');
-  const adRail = document.getElementById('adRail');
-  const ads = [
-    () => `<div class="spam-ad ad-a">
-        YOU ARE VISITOR<span class="big">#666,666</span>
-        <div class="ad-cta">CLAIM YOUR PRIZE →</div>
-      </div>`,
-    () => `<div class="spam-ad ad-b">
-        👻<br>LONELY SPIRITS<br>IN YOUR AREA
-        <div class="ad-cta">CHAT NOW</div>
-      </div>`,
-    () => `<div class="spam-ad ad-c">
-        THE TERRORS<br><span class="strike">$90</span> <span class="cheap">$9</span> TICKETS
-        <div class="countdown" id="countdown">--:--:--:--</div>
-        <div class="ad-cta">BUY NOW!!</div>
-      </div>`,
-  ];
-
-  let adIndex = 0;
-  function renderAdRail(){
-    adRail.innerHTML = ads[adIndex]();
-    adIndex = (adIndex + 1) % ads.length;
-  }
-  renderAdRail();
-  setInterval(renderAdRail, 7000);
-
-  setInterval(() => {
-    const el = document.getElementById('countdown');
-    if(!el) return;
-    const diff = Math.max(0, TERRORS_DATE - new Date());
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    el.textContent = `${d}d ${h}h ${m}m ${s}s`;
-  }, 1000);
+  addEventListener('scroll', hide, { passive:true });
 </script>
-
 </body>
 </html>
